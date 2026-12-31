@@ -1,0 +1,13 @@
+Found errors:
+----------------------------------------
+Syntax Error in c:\Users\amin\Desktop\Datly_Supermarket_Backup_2026-03-09_07-57\payment_screen_methods.py:
+Sorry: IndentationError: unexpected indent (payment_screen_methods.py, line 1)
+----------------------------------------
+Syntax Error in c:\Users\amin\Desktop\Datly_Supermarket_Backup_2026-03-09_07-57\sodexo_methods_temp.py:
+Sorry: IndentationError: unexpected indent (sodexo_methods_temp.py, line 1)
+----------------------------------------
+Syntax Error in c:\Users\amin\Desktop\Datly_Supermarket_Backup_2026-03-09_07-57\temp_snippet.py:
+Sorry: IndentationError: unexpected indent (temp_snippet.py, line 2)
+----------------------------------------
+Syntax Error in c:\Users\amin\Desktop\Datly_Supermarket_Backup_2026-03-09_07-57\temp_dist\payment_screen_methods.py:
+Sorry: IndentationError: unexpected indent (payment_screen_methods.py, line 1)

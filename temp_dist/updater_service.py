@@ -1,0 +1,116 @@
+import urllib.request
+import json
+import os
+import shutil
+import sys
+from datetime import datetime
+
+# Local Version
+CURRENT_VERSION = "1.0.5"  # Version 1.0.5 after Scale & Versement updates
+UPDATE_URL = "https://raw.githubusercontent.com/your-username/datly-updates/main/version.json" # Placeholder
+
+class UpdateManager:
+    """Handles remote updates for the Datly Supermarket software."""
+    
+    def __init__(self, root_dir=None):
+        if root_dir:
+            self.root_dir = root_dir
+        else:
+            # Handle PyInstaller paths
+            if getattr(sys, 'frozen', False):
+                # When running as an EXE, root_dir should be where the EXE is,
+                # NOT the temporary extraction folder (_MEIxxxx)
+                self.root_dir = os.path.dirname(sys.executable)
+            else:
+                self.root_dir = os.path.dirname(os.path.abspath(__file__))
+        
+        self.pending_dir = os.path.join(self.root_dir, "pending_updates")
+        if not os.path.exists(self.pending_dir):
+            os.makedirs(self.pending_dir)
+
+    def check_for_updates(self):
+        """Checks if a new version is available online."""
+        print(f"[UPDATER] Checking version. Current: {CURRENT_VERSION}")
+        try:
+            # We use a timeout to avoid blocking startup if internet is slow
+            with urllib.request.urlopen(UPDATE_URL, timeout=5) as response:
+                data = json.loads(response.read().decode())
+                remote_version = data.get("version", "1.0.0")
+                
+                if remote_version > CURRENT_VERSION:
+                    print(f"[UPDATER] New version found: {remote_version}")
+                    return data
+                else:
+                    print("[UPDATER] System is up to date.")
+                    return None
+        except Exception as e:
+            print(f"[UPDATER] Check failed (Offline?): {e}")
+            return None
+
+    def download_update(self, update_info):
+        """Downloads the files listed in the update manifest."""
+        files = update_info.get("files", [])
+        if not files:
+            return False
+
+        print(f"[UPDATER] Downloading {len(files)} files...")
+        success_count = 0
+        for file_info in files:
+            try:
+                remote_path = file_info["url"]
+                local_rel_path = file_info["path"]
+                full_local_path = os.path.join(self.pending_dir, local_rel_path)
+                
+                # Create subdirs if needed
+                os.makedirs(os.path.dirname(full_local_path), exist_ok=True)
+                
+                with urllib.request.urlopen(remote_path) as response, open(full_local_path, 'wb') as out_file:
+                    shutil.copyfileobj(response, out_file)
+                
+                print(f"  - Downloaded: {local_rel_path}")
+                success_count += 1
+            except Exception as e:
+                print(f"  - Error downloading {file_info['path']}: {e}")
+
+        return success_count == len(files)
+
+    def apply_pending_updates(self):
+        """Moves files from pending_updates to the root directory."""
+        if not os.path.exists(self.pending_dir) or not os.listdir(self.pending_dir):
+            return
+
+        print("[UPDATER] Applying patches...")
+        for root, dirs, files in os.walk(self.pending_dir):
+            for file in files:
+                src_path = os.path.join(root, file)
+                # Calculate relative path from pending_dir
+                rel_path = os.path.relpath(src_path, self.pending_dir)
+                dest_path = os.path.join(self.root_dir, rel_path)
+                
+                # Create dest dir if needed
+                os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+                
+                # Backup existing file
+                if os.path.exists(dest_path):
+                    backup_path = dest_path + ".bak"
+                    shutil.move(dest_path, backup_path)
+                
+                # Move new file
+                shutil.move(src_path, dest_path)
+                print(f"  - Updated: {rel_path}")
+
+        # Clean up
+        shutil.rmtree(self.pending_dir)
+        os.makedirs(self.pending_dir)
+        print("[UPDATER] Update successful. System must restart to apply some changes.")
+
+if __name__ == "__main__":
+    # Integration test / CLI usage
+    mgr = UpdateManager()
+    # 1. Apply any updates downloaded in a previous session
+    mgr.apply_pending_updates()
+    
+    # 2. Check for new ones (this would be called at startup)
+    # update = mgr.check_for_updates()
+    # if update:
+    #     mgr.download_update(update)

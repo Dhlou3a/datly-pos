@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>收据模板 (样本)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      padding: 32px;
+    }
+    .receipt {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 40px 48px;
+      border: 1px solid #ddd;
+    }
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 72px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.06);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #1f3c68;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .logo-box {
+      width: 180px;
+      height: 64px;
+      background: #1f3c68;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .org-info {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #555;
+    }
+    .org-info h1 {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .meta-table, .info-table {
+      border: 1px solid #444;
+    }
+    .meta-table td, .info-table td {
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    .meta-table tr:first-child td {
+      border-bottom: 1px solid #bbb;
+    }
+    .label {
+      font-weight: 600;
+      width: 110px;
+      white-space: nowrap;
+    }
+    .items-table {
+      border-top: 1.5px solid #444;
+      border-bottom: 1.5px solid #444;
+    }
+    .items-table th {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #444;
+      background: #fafafa;
+    }
+    .items-table th.amount, .items-table td.amount {
+      text-align: right;
+      width: 160px;
+    }
+    .items-table td {
+      padding: 10px;
+    }
+    .summary {
+      width: 320px;
+      margin-left: auto;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+    .summary td {
+      padding: 4px 8px;
+    }
+    .summary td:first-child {
+      text-align: right;
+      font-weight: 600;
+    }
+    .summary td:last-child {
+      text-align: right;
+      width: 120px;
+    }
+    .remarks {
+      font-size: 12px;
+      color: #444;
+      margin-top: 12px;
+    }
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px dashed #ccc;
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .receipt { border: none; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt">
+    <div class="watermark">样本 SAMPLE</div>
+
+    <div class="header">
+      <div class="logo-box">[示例大学徽标 / LOGO]</div>
+      <div class="org-info">
+        <h1>示例大学（Example University）</h1>
+        <div>示例大道 123 号，示例区，00000 示例市</div>
+        <div>电话：+00 0000 0000</div>
+        <div>网站：www.example.edu &nbsp;|&nbsp; 邮箱：info@example.edu</div>
+      </div>
+    </div>
+
+    <div class="title">正式收据（样本）</div>
+
+    <table class="meta-table">
+      <tr>
+        <td class="label">收据编号：</td>
+        <td>SAMPLE-000001</td>
+        <td class="label">日期：</td>
+        <td>2026/12/15</td>
+      </tr>
+      <tr>
+        <td class="label">收银员：</td>
+        <td colspan="3">系统</td>
+      </tr>
+    </table>
+
+    <table class="info-table">
+      <tr>
+        <td class="label">姓名：</td>
+        <td>[示例姓名]</td>
+        <td class="label">编号：</td>
+        <td>[ID-000000]</td>
+      </tr>
+      <tr>
+        <td class="label">证件号码：</td>
+        <td>[示例证件号]</td>
+        <td class="label">部门/院系：</td>
+        <td>[示例院系]</td>
+      </tr>
+      <tr>
+        <td class="label">项目/课程：</td>
+        <td>[示例课程名称]</td>
+        <td class="label">状态：</td>
+        <td>有效</td>
+      </tr>
+    </table>
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>项目说明</th>
+          <th class="amount">金额（元）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>[示例费用项目 - 第一期]</td>
+          <td class="amount">800.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="summary">
+      <tr>
+        <td>总金额：</td>
+        <td>800.00</td>
+      </tr>
+      <tr>
+        <td>实付金额：</td>
+        <td>800.00</td>
+      </tr>
+      <tr>
+        <td>支付方式：</td>
+        <td>[示例支付方式]</td>
+      </tr>
+    </table>
+
+    <div class="remarks">备注：交易参考编号 SAMPLE-REF-000000</div>
+
+    <div class="footer-note">此文档仅为通用设计样本模板（SAMPLE TEMPLATE ONLY）</div>
+  </div>
+</body>
+</html>

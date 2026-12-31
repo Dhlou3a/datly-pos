@@ -1,0 +1,70 @@
+name: Build Android APK
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+
+      - name: Create Swap File (4GB)
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -m
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+
+      - name: Setup Build environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential git ccache libncurses-dev libtinfo6 \
+            libtool autoconf automake pkg-config m4 autoconf-archive \
+            libltdl-dev libtool-bin gettext wget \
+            libjpeg-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev libtiff5-dev \
+            libsqlite3-dev python3-dev \
+            openjdk-17-jdk ant zip unzip 
+
+      - name: Install Buildozer
+        run: |
+          pip install --upgrade pip
+          pip install --user --upgrade Cython==0.29.33 buildozer 
+          echo "/home/runner/.local/bin" >> $GITHUB_PATH
+
+      - name: Accept Android SDK Licenses & Install Build Tools
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.3" "platforms;android-33" || true
+
+      - name: Build with Buildozer
+        run: |
+          buildozer -v android debug
+        # Accept licenses automatically and suppress prompts
+        env:
+          BUILDOZER_ALLOW_ORG_KIVY_ANDROID_SDK: 1
+          APP_ANDROID_ACCEPT_SDK_LICENSE: 1
+          ACLOCAL_PATH: /usr/share/aclocal
+          JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: datly-pos-debug-apk
+          path: bin/*.apk

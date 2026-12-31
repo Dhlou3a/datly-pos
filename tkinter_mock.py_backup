@@ -1,0 +1,21 @@
+# Fake Tkinter for Android
+# This prevents imports from article_management and other modules from failing
+try:
+    import sys
+    class Magic(object):
+        def __getattr__(self, name):
+            return Magic()
+        def __call__(self, *args, **kwargs):
+            return Magic()
+    
+    # Mocking basic tkinter architecture
+    tk = Magic()
+    ttk = Magic()
+    messagebox = Magic()
+    
+    sys.modules['tkinter'] = tk
+    sys.modules['tkinter.ttk'] = ttk
+    sys.modules['tkinter.messagebox'] = messagebox
+    
+except Exception:
+    pass

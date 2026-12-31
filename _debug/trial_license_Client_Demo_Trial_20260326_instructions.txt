@@ -1,0 +1,64 @@
+
+================================================================================
+                         DATLY - TRIAL LICENSE                                
+                       2-Day Free Trial Activation                            
+================================================================================
+
+CLIENT INFORMATION:
+--------------------------------------------------------------------------------
+  Client Name:      Client Demo Trial
+  Supermarket:      Supermarché Demo
+  Email:            client@demo.com
+  Phone:            0021612345678
+
+TRIAL LICENSE KEY:
+--------------------------------------------------------------------------------
+  
+  TRIAL-F752-3B4C-65F5-1E4C
+  
+--------------------------------------------------------------------------------
+
+TRIAL PERIOD:
+--------------------------------------------------------------------------------
+  Start Date:       2026-03-26 18:44:45
+  Expiry Date:      2026-04-10 18:44:45
+  Duration:         15 days ONLY
+
+ACTIVATION INSTRUCTIONS:
+--------------------------------------------------------------------------------
+  1. Install the Datly application on your computer
+  2. Launch the application
+  3. When prompted for activation, enter the license key above
+  4. Enter your client name: Client Demo Trial
+  5. Click "Activate" to start your 14-day trial
+
+TRIAL FEATURES:
+--------------------------------------------------------------------------------
+  * Full POS functionality
+  * Inventory management
+  * Purchase orders
+  * Supplier management
+  * Sales reports
+  * Employee management (up to 5 users)
+
+TRIAL LIMITATIONS:
+--------------------------------------------------------------------------------
+  - Limited to 15 days only
+  - Hardware-locked to one computer (cannot be transferred)
+  - Maximum 5 employees
+  - No cloud sync during trial
+
+SUPPORT:
+--------------------------------------------------------------------------------
+  If you have any questions or need assistance during your trial period,
+  please contact us.
+
+UPGRADE TO FULL LICENSE:
+--------------------------------------------------------------------------------
+  After your trial period, you can upgrade to a full license to continue
+  using all features without interruption. Contact us for pricing and
+  upgrade options.
+
+================================================================================
+                    Thank you for trying Datly!                               
+================================================================================

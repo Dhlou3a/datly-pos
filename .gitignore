@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Database
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# App Specific
+license.dat
+.encryption_key
+key_output.txt
+final_key.txt
+check_users.py
+gen_key_script.py
+check_backend_db.py
+add_friend_to_backend.py
+simulate_client_activity.py
+check_sys_settings.py
+check_license_table.py
+activate_local_test.py
+check_schema.py
+debug_license.py
+quick_verify_sync.py
+
+# Binaries/Spec
+*.spec
+!Datly.spec
+*.exe
+*.zip
+.developer_mode
+" (2).developer_mode"

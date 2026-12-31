@@ -1,0 +1,26 @@
+{
+  "license_key": "TRIAL-AF32-B8DB-9A23-6C5A",
+  "client_name": "Demo_Client",
+  "supermarket_name": "",
+  "email": "",
+  "phone": "",
+  "is_trial": true,
+  "trial_days": 15,
+  "generation_date": "2026-03-28 20:10:00",
+  "expiry_date": "2026-04-12 20:10:00",
+  "max_employees": 5,
+  "features": [
+    "Full POS functionality",
+    "Inventory management",
+    "Purchase orders",
+    "Supplier management",
+    "Sales reports",
+    "Employee management (up to 5 users)"
+  ],
+  "restrictions": [
+    "Limited to 15 days only",
+    "Hardware-locked to one computer (cannot be transferred)",
+    "Maximum 5 employees",
+    "No cloud sync during trial"
+  ]
+}
